@@ -10,6 +10,7 @@
 
   <properties>
     <maven.compiler.parameters>true</maven.compiler.parameters>
+    <integration.tests>**/*JpaTest.java</integration.tests>
   </properties>
 
   <dependencies>
@@ -126,6 +127,14 @@
             </configuration>
           </execution>
         </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
       </plugin>
     </plugins>
   </build>

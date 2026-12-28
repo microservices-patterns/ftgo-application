@@ -56,6 +56,10 @@
     <eventuate-common.version>0.15.0.RELEASE</eventuate-common.version>
     <kafka-clients.version>2.3.0</kafka-clients.version>
     <aws-sdk.version>1.11.415</aws-sdk.version>
+
+    <!-- integration tests need MySQL, Kafka and DynamoDB: mvn verify -DskipITs=false -->
+    <skipITs>true</skipITs>
+    <integration.tests>**/NoIntegrationTests.java</integration.tests>
   </properties>
 
   <dependencyManagement>
@@ -158,6 +162,49 @@
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
           <version>3.2.5</version>
+          <configuration>
+            <excludes>
+              <exclude>**/*$*</exclude>
+              <exclude>${integration.tests}</exclude>
+            </excludes>
+          </configuration>
+        </plugin>
+        <plugin>
+          <artifactId>maven-failsafe-plugin</artifactId>
+          <version>3.2.5</version>
+          <configuration>
+            <includes>
+              <include>${integration.tests}</include>
+            </includes>
+            <!-- the packaged jar is a Spring Boot jar, tests need the plain classes -->
+            <classesDirectory>${project.build.outputDirectory}</classesDirectory>
+          </configuration>
+          <executions>
+            <execution>
+              <goals>
+                <goal>integration-test</goal>
+                <goal>verify</goal>
+              </goals>
+            </execution>
+          </executions>
+        </plugin>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>build-helper-maven-plugin</artifactId>
+          <version>3.6.0</version>
+          <executions>
+            <execution>
+              <id>add-integration-tests</id>
+              <goals>
+                <goal>add-test-source</goal>
+              </goals>
+              <configuration>
+                <sources>
+                  <source>src/integration-test/java</source>
+                </sources>
+              </configuration>
+            </execution>
+          </executions>
         </plugin>
         <plugin>
           <groupId>org.springframework.cloud</groupId>

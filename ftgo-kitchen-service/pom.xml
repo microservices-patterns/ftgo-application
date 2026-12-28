@@ -10,6 +10,7 @@
 
   <properties>
     <maven.compiler.parameters>true</maven.compiler.parameters>
+    <integration.tests>**/contract/**/*Test.java</integration.tests>
   </properties>
 
   <dependencies>
@@ -159,6 +160,29 @@
             </configuration>
           </execution>
         </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-contract-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>generateTests</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <contractsDirectory>${project.basedir}/../ftgo-kitchen-service-contracts/src/main/resources/contracts</contractsDirectory>
+          <packageWithBaseClasses>net.chrisrichardson.ftgo.kitchenservice.contract</packageWithBaseClasses>
+        </configuration>
       </plugin>
     </plugins>
   </build>

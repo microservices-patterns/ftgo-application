@@ -12,6 +12,7 @@
     <maven.compiler.parameters>true</maven.compiler.parameters>
     <grpc.version>1.47.0</grpc.version>
     <protoc.version>3.20.1</protoc.version>
+    <integration.tests>**/contract/**/*Test.java,**/*JpaTest.java,**/*IntegrationTest.java</integration.tests>
   </properties>
 
   <dependencies>
@@ -268,6 +269,16 @@
       <artifactId>hamcrest</artifactId>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>io.eventuate.tram.sagas</groupId>
+      <artifactId>eventuate-tram-sagas-spring-testing-support-cloud-contract</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.eventuate.tram.core</groupId>
+      <artifactId>eventuate-tram-spring-in-memory</artifactId>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -343,6 +354,29 @@
             </goals>
           </execution>
         </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+      </plugin>
+      <plugin>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-contract-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>generateTests</goal>
+            </goals>
+          </execution>
+        </executions>
+        <configuration>
+          <contractsDirectory>${project.basedir}/../ftgo-order-service-contracts/src/main/resources/contracts</contractsDirectory>
+          <packageWithBaseClasses>net.chrisrichardson.ftgo.orderservice.contract</packageWithBaseClasses>
+        </configuration>
       </plugin>
     </plugins>
   </build>
