@@ -34,6 +34,11 @@
     <!-- services -->
     <module>ftgo-accounting-service</module>
     <module>ftgo-consumer-service</module>
+    <module>ftgo-order-history-service</module>
+    <module>ftgo-accounting-service-api-spec</module>
+    <module>ftgo-restaurant-service-api-spec</module>
+    <module>ftgo-restaurant-service</module>
+    <module>ftgo-api-gateway</module>
   </modules>
 
   <properties>
@@ -46,6 +51,7 @@
     <eventuate-platform.version>2022.0.RELEASE</eventuate-platform.version>
     <eventuate-common.version>0.15.0.RELEASE</eventuate-common.version>
     <kafka-clients.version>2.3.0</kafka-clients.version>
+    <aws-sdk.version>1.11.415</aws-sdk.version>
   </properties>
 
   <dependencyManagement>
@@ -62,6 +68,13 @@
         <groupId>org.springframework.cloud</groupId>
         <artifactId>spring-cloud-sleuth-dependencies</artifactId>
         <version>${spring-cloud-sleuth.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-contract-dependencies</artifactId>
+        <version>${spring-cloud-contract.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -94,6 +107,39 @@
             <artifactId>*</artifactId>
           </exclusion>
         </exclusions>
+      </dependency>
+
+      <!-- Versions the Gradle build resolved -->
+      <dependency>
+        <groupId>com.amazonaws</groupId>
+        <artifactId>aws-java-sdk-core</artifactId>
+        <version>${aws-sdk.version}</version>
+        <exclusions>
+          <exclusion>
+            <groupId>commons-logging</groupId>
+            <artifactId>commons-logging</artifactId>
+          </exclusion>
+        </exclusions>
+      </dependency>
+      <dependency>
+        <groupId>com.amazonaws</groupId>
+        <artifactId>aws-java-sdk-kms</artifactId>
+        <version>${aws-sdk.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.amazonaws</groupId>
+        <artifactId>aws-java-sdk-s3</artifactId>
+        <version>${aws-sdk.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.amazonaws</groupId>
+        <artifactId>jmespath-java</artifactId>
+        <version>${aws-sdk.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.bouncycastle</groupId>
+        <artifactId>bcprov-jdk15on</artifactId>
+        <version>1.64</version>
       </dependency>
     </dependencies>
   </dependencyManagement>
