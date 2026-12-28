@@ -7,7 +7,32 @@
   <packaging>pom</packaging>
 
   <modules>
+    <!-- base -->
     <module>ftgo-common</module>
+    <module>ftgo-common-jpa</module>
+    <module>common-swagger</module>
+
+    <!-- test support -->
+    <module>ftgo-test-util</module>
+    <module>ftgo-test-util-json-schema</module>
+
+    <!-- service APIs -->
+    <module>ftgo-accounting-service-api</module>
+    <module>ftgo-consumer-service-api</module>
+    <module>ftgo-delivery-service-api</module>
+    <module>ftgo-kitchen-service-api</module>
+    <module>ftgo-order-service-api</module>
+    <module>ftgo-restaurant-service-api</module>
+
+    <!-- contracts -->
+    <module>ftgo-accounting-service-contracts</module>
+    <module>ftgo-consumer-service-contracts</module>
+    <module>ftgo-kitchen-service-contracts</module>
+    <module>ftgo-order-service-contracts</module>
+    <module>ftgo-restaurant-service-contracts</module>
+
+    <!-- services -->
+    <module>ftgo-accounting-service</module>
   </modules>
 
   <properties>
@@ -15,16 +40,27 @@
     <maven.compiler.target>1.8</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <spring-boot.version>2.2.5.RELEASE</spring-boot.version>
+    <spring-cloud-sleuth.version>2.2.2.RELEASE</spring-cloud-sleuth.version>
+    <spring-cloud-contract.version>2.2.0.RELEASE</spring-cloud-contract.version>
     <eventuate-platform.version>2022.0.RELEASE</eventuate-platform.version>
     <eventuate-common.version>0.15.0.RELEASE</eventuate-common.version>
+    <kafka-clients.version>2.3.0</kafka-clients.version>
   </properties>
 
   <dependencyManagement>
     <dependencies>
+      <!-- BOMs: the first one wins -->
       <dependency>
         <groupId>io.eventuate.platform</groupId>
         <artifactId>eventuate-platform-dependencies</artifactId>
         <version>${eventuate-platform.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-sleuth-dependencies</artifactId>
+        <version>${spring-cloud-sleuth.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
@@ -35,10 +71,28 @@
         <type>pom</type>
         <scope>import</scope>
       </dependency>
+
+      <!-- Single libraries: these override the BOMs -->
       <dependency>
         <groupId>io.eventuate.common</groupId>
         <artifactId>eventuate-common-json-mapper</artifactId>
         <version>${eventuate-common.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.kafka</groupId>
+        <artifactId>kafka-clients</artifactId>
+        <version>${kafka-clients.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-logging</artifactId>
+        <version>${spring-boot.version}</version>
+        <exclusions>
+          <exclusion>
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>*</artifactId>
+          </exclusion>
+        </exclusions>
       </dependency>
     </dependencies>
   </dependencyManagement>
@@ -53,6 +107,23 @@
         <plugin>
           <artifactId>maven-surefire-plugin</artifactId>
           <version>3.2.5</version>
+        </plugin>
+        <plugin>
+          <groupId>org.springframework.cloud</groupId>
+          <artifactId>spring-cloud-contract-maven-plugin</artifactId>
+          <version>${spring-cloud-contract.version}</version>
+        </plugin>
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+          <version>${spring-boot.version}</version>
+          <executions>
+            <execution>
+              <goals>
+                <goal>repackage</goal>
+              </goals>
+            </execution>
+          </executions>
         </plugin>
       </plugins>
     </pluginManagement>
