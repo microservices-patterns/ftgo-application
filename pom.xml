@@ -59,6 +59,8 @@
 
     <!-- integration tests need MySQL, Kafka and DynamoDB: mvn verify -DskipITs=false -->
     <skipITs>true</skipITs>
+    <!-- component tests need the service itself: mvn verify -DskipComponentTests=false -->
+    <skipComponentTests>true</skipComponentTests>
     <integration.tests>**/NoIntegrationTests.java</integration.tests>
   </properties>
 
@@ -166,6 +168,7 @@
             <excludes>
               <exclude>**/*$*</exclude>
               <exclude>${integration.tests}</exclude>
+              <exclude>**/*ComponentTest.java</exclude>
             </excludes>
           </configuration>
         </plugin>
