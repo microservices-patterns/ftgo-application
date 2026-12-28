@@ -42,6 +42,7 @@
     <module>ftgo-kitchen-service</module>
     <module>ftgo-delivery-service</module>
     <module>ftgo-order-service</module>
+    <module>ftgo-end-to-end-tests</module>
   </modules>
 
   <properties>
