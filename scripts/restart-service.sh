@@ -1,5 +1,6 @@
 #! /bin/bash -e
 
+cd "$(dirname "$0")/.."
 for SN in $* ; do
 
     mvn -pl :${SN?} -am package -DskipTests

@@ -6,4 +6,4 @@ set -e
 
 ./deployment/kubernetes/scripts/port-forwards.sh
 
- DOCKER_HOST_IP=localhost ./run-end-to-end-tests.sh
+ DOCKER_HOST_IP=localhost ./scripts/test-e2e.sh
