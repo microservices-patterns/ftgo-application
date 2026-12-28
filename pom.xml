@@ -39,6 +39,9 @@
     <module>ftgo-restaurant-service-api-spec</module>
     <module>ftgo-restaurant-service</module>
     <module>ftgo-api-gateway</module>
+    <module>ftgo-kitchen-service</module>
+    <module>ftgo-delivery-service</module>
+    <module>ftgo-order-service</module>
   </modules>
 
   <properties>
@@ -171,6 +174,16 @@
               </goals>
             </execution>
           </executions>
+        </plugin>
+        <plugin>
+          <groupId>org.jsonschema2pojo</groupId>
+          <artifactId>jsonschema2pojo-maven-plugin</artifactId>
+          <version>1.0.1</version>
+          <configuration>
+            <includeAdditionalProperties>false</includeAdditionalProperties>
+            <generateBuilders>true</generateBuilders>
+            <useLongIntegers>true</useLongIntegers>
+          </configuration>
         </plugin>
       </plugins>
     </pluginManagement>
