@@ -6,4 +6,4 @@ set -e
 
 ./deployment/kubernetes/scripts/port-forwards.sh
 
- DOCKER_HOST_IP=localhost ./gradlew :ftgo-end-to-end-tests:cleanTest :ftgo-end-to-end-tests:test
+ DOCKER_HOST_IP=localhost ./run-end-to-end-tests.sh

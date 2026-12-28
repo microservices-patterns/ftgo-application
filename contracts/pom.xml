@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>net.chrisrichardson.ftgo</groupId>
+    <artifactId>ftgo-application</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>ftgo-contracts</artifactId>
+  <packaging>pom</packaging>
+
+  <modules>
+    <module>ftgo-accounting-service-contracts</module>
+    <module>ftgo-consumer-service-contracts</module>
+    <module>ftgo-kitchen-service-contracts</module>
+    <module>ftgo-order-service-contracts</module>
+    <module>ftgo-restaurant-service-contracts</module>
+  </modules>
+</project>

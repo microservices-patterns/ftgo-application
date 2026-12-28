@@ -7,41 +7,10 @@
   <packaging>pom</packaging>
 
   <modules>
-    <!-- base -->
-    <module>ftgo-common</module>
-    <module>ftgo-common-jpa</module>
-    <module>common-swagger</module>
-
-    <!-- test support -->
-    <module>ftgo-test-util</module>
-    <module>ftgo-test-util-json-schema</module>
-
-    <!-- service APIs -->
-    <module>ftgo-accounting-service-api</module>
-    <module>ftgo-consumer-service-api</module>
-    <module>ftgo-delivery-service-api</module>
-    <module>ftgo-kitchen-service-api</module>
-    <module>ftgo-order-service-api</module>
-    <module>ftgo-restaurant-service-api</module>
-    <module>ftgo-consumer-service-api-spec</module>
-    <!-- contracts -->
-    <module>ftgo-accounting-service-contracts</module>
-    <module>ftgo-consumer-service-contracts</module>
-    <module>ftgo-kitchen-service-contracts</module>
-    <module>ftgo-order-service-contracts</module>
-    <module>ftgo-restaurant-service-contracts</module>
-
-    <!-- services -->
-    <module>ftgo-accounting-service</module>
-    <module>ftgo-consumer-service</module>
-    <module>ftgo-order-history-service</module>
-    <module>ftgo-accounting-service-api-spec</module>
-    <module>ftgo-restaurant-service-api-spec</module>
-    <module>ftgo-restaurant-service</module>
-    <module>ftgo-api-gateway</module>
-    <module>ftgo-kitchen-service</module>
-    <module>ftgo-delivery-service</module>
-    <module>ftgo-order-service</module>
+    <module>base</module>
+    <module>apis</module>
+    <module>contracts</module>
+    <module>services</module>
     <module>ftgo-end-to-end-tests</module>
   </modules>
 

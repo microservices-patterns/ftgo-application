@@ -104,7 +104,7 @@
               <goal>generate</goal>
             </goals>
             <configuration>
-              <inputSpec>${project.basedir}/../ftgo-consumer-service-api-spec/src/main/resources/ftgo-consumer-service-swagger.json</inputSpec>
+              <inputSpec>${project.basedir}/../apis/ftgo-consumer-service-api-spec/src/main/resources/ftgo-consumer-service-swagger.json</inputSpec>
               <output>${project.build.directory}/generated-sources/consumer-api</output>
               <modelPackage>net.chrisrichardson.ftgo.apis.model.consumerservice</modelPackage>
             </configuration>
@@ -115,7 +115,7 @@
               <goal>generate</goal>
             </goals>
             <configuration>
-              <inputSpec>${project.basedir}/../ftgo-restaurant-service-api-spec/src/main/resources/ftgo-restaurant-service-api-spec/web/ftgo-restaurant-service-swagger.json</inputSpec>
+              <inputSpec>${project.basedir}/../apis/ftgo-restaurant-service-api-spec/src/main/resources/ftgo-restaurant-service-api-spec/web/ftgo-restaurant-service-swagger.json</inputSpec>
               <output>${project.build.directory}/generated-sources/restaurant-api</output>
               <modelPackage>net.chrisrichardson.ftgo.apis.model.restaurantservice</modelPackage>
             </configuration>

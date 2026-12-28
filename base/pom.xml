@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>net.chrisrichardson.ftgo</groupId>
+    <artifactId>ftgo-application</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>ftgo-base</artifactId>
+  <packaging>pom</packaging>
+
+  <modules>
+    <module>ftgo-common</module>
+    <module>ftgo-common-jpa</module>
+    <module>common-swagger</module>
+    <module>ftgo-test-util</module>
+    <module>ftgo-test-util-json-schema</module>
+  </modules>
+</project>

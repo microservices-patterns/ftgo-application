@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>net.chrisrichardson.ftgo</groupId>
+    <artifactId>ftgo-application</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
+  <artifactId>ftgo-apis</artifactId>
+  <packaging>pom</packaging>
+
+  <modules>
+    <module>ftgo-accounting-service-api</module>
+    <module>ftgo-consumer-service-api</module>
+    <module>ftgo-delivery-service-api</module>
+    <module>ftgo-kitchen-service-api</module>
+    <module>ftgo-order-service-api</module>
+    <module>ftgo-restaurant-service-api</module>
+    <module>ftgo-accounting-service-api-spec</module>
+    <module>ftgo-consumer-service-api-spec</module>
+    <module>ftgo-restaurant-service-api-spec</module>
+  </modules>
+</project>

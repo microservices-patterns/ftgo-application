@@ -1,3 +1,3 @@
 #! /bin/bash -e
 
-./gradlew :ftgo-end-to-end-tests:cleanTest :ftgo-end-to-end-tests:test
+mvn -pl :ftgo-end-to-end-tests -am verify -DskipTests -DskipE2e=false

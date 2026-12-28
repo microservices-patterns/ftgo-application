@@ -1,12 +1,9 @@
-.gradle
-build/
 *.idea/
 *.iml
 *.log
 *.pid
 out
 target
-.serverless
 *.pid
 .classpath
 .project

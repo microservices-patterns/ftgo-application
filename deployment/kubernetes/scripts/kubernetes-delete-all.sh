@@ -1,3 +1,3 @@
 #! /bin/bash -e
 
-kubectl delete -f <(cat */src/deployment/kubernetes/*.yml deployment/kubernetes/*/*.yml)
+kubectl delete -f <(cat services/*/src/deployment/kubernetes/*.yml deployment/kubernetes/*/*.yml)

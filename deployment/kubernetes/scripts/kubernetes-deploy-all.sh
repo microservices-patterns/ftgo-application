@@ -6,4 +6,4 @@ kubectl apply -f <(cat deployment/kubernetes/stateful-services/*.yml)
 
 kubectl apply -f <(cat deployment/kubernetes/cdc-services/*.yml)
 
-kubectl apply -f <(cat */src/deployment/kubernetes/*.yml)
+kubectl apply -f <(cat services/*/src/deployment/kubernetes/*.yml)

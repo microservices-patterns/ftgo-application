@@ -21,19 +21,19 @@ Please create a https://github.com/microservices-patterns/ftgo-application/issue
 Not surprisingly, this application has a microservice architecture.
 There are the following services:
 
-* link:./ftgo-consumer-service[ftgo-consumer-service] - the `Consumer Service`
-* link:./ftgo-restaurant-service[ftgo-restaurant-service] - the `Restaurant Service`
-* link:./ftgo-order-service[ftgo-order-service] - the `Order Service`
-* link:./ftgo-kitchen-service[ftgo-kitchen-service] - the `Kitchen Service`
-* link:./ftgo-accounting-service[ftgo-accounting-service] - the `Accounting Service`
-* link:./ftgo-order-history-service[ftgo-order-history-service] - a `Order History Service`, which is a CQRS view
-* link:./ftgo-api-gateway[ftgo-api-gateway] - the API gateway
+* link:./services/ftgo-consumer-service[ftgo-consumer-service] - the `Consumer Service`
+* link:./services/ftgo-restaurant-service[ftgo-restaurant-service] - the `Restaurant Service`
+* link:./services/ftgo-order-service[ftgo-order-service] - the `Order Service`
+* link:./services/ftgo-kitchen-service[ftgo-kitchen-service] - the `Kitchen Service`
+* link:./services/ftgo-accounting-service[ftgo-accounting-service] - the `Accounting Service`
+* link:./services/ftgo-order-history-service[ftgo-order-history-service] - a `Order History Service`, which is a CQRS view
+* link:./services/ftgo-api-gateway[ftgo-api-gateway] - the API gateway
 
 == Service design
 
 Key points:
 
-* A service consists of a single Gradle module.
+* A service consists of a single Maven module.
 For example, `ftgo-order-service` implements the `Order Service`
 * A service is a Spring Boot application
 * A service has a Swagger UI `http://.../swagger-ui.html`. See `open-swagger-uis.sh`
@@ -58,18 +58,18 @@ This section maps the chapters to the code.
 
 === Chapter 4 Managing transactions with sagas
 
-The link:./ftgo-order-service[ftgo-order-service] uses sagas to maintain data consistency:
+The link:./services/ftgo-order-service[ftgo-order-service] uses sagas to maintain data consistency:
 
-* link:./ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/sagas/createorder/CreateOrderSaga.java[CreateOrderSaga]
-* link:./ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/sagas/cancelorder/CancelOrderSaga.java[CancelOrderSaga]
-* link:./ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/sagas/reviseorder/ReviseOrderSaga.java[ReviseOrderSaga]
+* link:./services/ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/sagas/createorder/CreateOrderSaga.java[CreateOrderSaga]
+* link:./services/ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/sagas/cancelorder/CancelOrderSaga.java[CancelOrderSaga]
+* link:./services/ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/sagas/reviseorder/ReviseOrderSaga.java[ReviseOrderSaga]
 
 The services that participate in these sagas define the following command handlers:
 
-* `Accounting Service` link:./ftgo-accounting-service/src/main/java/net/chrisrichardson/ftgo/accountingservice/messaging/AccountingServiceCommandHandler.java[AccountingServiceCommandHandler]
-* `Consumer Service` link:./ftgo-consumer-service/src/main/java/net/chrisrichardson/ftgo/consumerservice/domain/ConsumerServiceCommandHandlers.java[ConsumerServiceCommandHandlers]
-* `Kitchen Service` link:./ftgo-kitchen-service/src/main/java/net/chrisrichardson/ftgo/kitchenservice/messagehandlers/KitchenServiceCommandHandler.java[KitchenServiceCommandHandler]
-* `Order Service` link:./ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/service/OrderCommandHandlers.java[OrderCommandHandlers]
+* `Accounting Service` link:./services/ftgo-accounting-service/src/main/java/net/chrisrichardson/ftgo/accountingservice/messaging/AccountingServiceCommandHandler.java[AccountingServiceCommandHandler]
+* `Consumer Service` link:./services/ftgo-consumer-service/src/main/java/net/chrisrichardson/ftgo/consumerservice/domain/ConsumerServiceCommandHandlers.java[ConsumerServiceCommandHandlers]
+* `Kitchen Service` link:./services/ftgo-kitchen-service/src/main/java/net/chrisrichardson/ftgo/kitchenservice/messagehandlers/KitchenServiceCommandHandler.java[KitchenServiceCommandHandler]
+* `Order Service` link:./services/ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/service/OrderCommandHandlers.java[OrderCommandHandlers]
 
 
 
@@ -78,53 +78,48 @@ The services that participate in these sagas define the following command handle
 All the services' business logic is implemented using Domain-Driven design aggregates.
 
 * `Accounting Service`
-** link:./ftgo-accounting-service/src/main/java/net/chrisrichardson/ftgo/accountingservice/domain/Account.java[`Account`] aggregate in the link:./ftgo-accounting-service[ftgo-accounting-service]
+** link:./services/ftgo-accounting-service/src/main/java/net/chrisrichardson/ftgo/accountingservice/domain/Account.java[`Account`] aggregate in the link:./services/ftgo-accounting-service[ftgo-accounting-service]
 * `Consumer Service`
-**  link:./ftgo-consumer-service/src/main/java/net/chrisrichardson/ftgo/consumerservice/domain/Consumer.java[Consumer]
+**  link:./services/ftgo-consumer-service/src/main/java/net/chrisrichardson/ftgo/consumerservice/domain/Consumer.java[Consumer]
 * `Order Service`
-** link:./ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/domain/Order.java[Order]
-** link:./ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/domain/Restaurant.java[Restaurant]
+** link:./services/ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/domain/Order.java[Order]
+** link:./services/ftgo-order-service/src/main/java/net/chrisrichardson/ftgo/orderservice/domain/Restaurant.java[Restaurant]
 * `Kitchen Service`
-**  link:./ftgo-kitchen-service/src/main/java/net/chrisrichardson/ftgo/kitchenservice/domain/Restaurant.java[Restaurant]
-** link:./ftgo-kitchen-service/src/main/java/net/chrisrichardson/ftgo/kitchenservice/domain/Ticket.java[Ticket]
+**  link:./services/ftgo-kitchen-service/src/main/java/net/chrisrichardson/ftgo/kitchenservice/domain/Restaurant.java[Restaurant]
+** link:./services/ftgo-kitchen-service/src/main/java/net/chrisrichardson/ftgo/kitchenservice/domain/Ticket.java[Ticket]
 * `Restaurant Service`
-** link:./ftgo-restaurant-service/src/main/java/net/chrisrichardson/ftgo/restaurantservice/domain/Restaurant.java[Restaurant]
+** link:./services/ftgo-restaurant-service/src/main/java/net/chrisrichardson/ftgo/restaurantservice/domain/Restaurant.java[Restaurant]
 
 
 === Chapter 6 Developing business logic with event sourcing
 
-* The link:./ftgo-accounting-service/src/main/java/net/chrisrichardson/ftgo/accountingservice/domain/Account.java[`Account`] aggregate in the link:./ftgo-accounting-service[ftgo-accounting-service] is implemented using event sourcing
+* The link:./services/ftgo-accounting-service/src/main/java/net/chrisrichardson/ftgo/accountingservice/domain/Account.java[`Account`] aggregate in the link:./services/ftgo-accounting-service[ftgo-accounting-service] is implemented using event sourcing
 
 === Chapter 7 Implementing queries in a microservice architecture
 
-* link:./ftgo-order-history-service[ftgo-order-history-service] is an example of a CQRS view
-* link:./ftgo-api-gateway[ftgo-api-gateway] uses API composition to implement the REST endpoint for retrieving the order history
+* link:./services/ftgo-order-history-service[ftgo-order-history-service] is an example of a CQRS view
+* link:./services/ftgo-api-gateway[ftgo-api-gateway] uses API composition to implement the REST endpoint for retrieving the order history
 
 === Chapter 8 External API patterns
 
-* link:./ftgo-api-gateway[ftgo-api-gateway] is the API gateway
+* link:./services/ftgo-api-gateway[ftgo-api-gateway] is the API gateway
 
 
 == Building and running the application
 
 === Pre-requisites
 
-* Java 8+
+* Java 8
+* Maven 3.6.3+
 * Docker and Docker Compose
-* Internet access so that Gradle and Docker can download dependencies and container images
+* Internet access so that Maven and Docker can download dependencies and container images
 
 === Building
 
-Temporary: Build the Spring Cloud Contracts using this command:
+Build the services and run the unit tests using this command:
 
 ```
-./gradlew buildContracts
-```
-
-Build the services using this command:
-
-```
-./gradlew assemble
+mvn clean verify
 ```
 
 === Running the application
@@ -132,10 +127,8 @@ Build the services using this command:
 Run the application using this command:
 
 ```
-./gradlew :composeUp
+docker compose up -d --build
 ```
-
-Note: the ':'
 
 This can take a while.
 
@@ -159,12 +152,12 @@ Note: if the containers aren't accessible via `localhost` - e.g. you are using D
 Stop the application using this command:
 
 ```
-./gradlew :composeDown
+docker compose down
 ```
 
 == Deploying the application on Kubernetes
 
-You can find Kubernetes YAML files in the following directories: `deployment/kubernetes` and `*/src/deployment/kubernetes`.
+You can find Kubernetes YAML files in the following directories: `deployment/kubernetes` and `services/*/src/deployment/kubernetes`.
 There are also some helpful shell scripts.
 
 === Deploying services
