@@ -24,7 +24,7 @@ services:
       KAFKA_HEAP_OPTS: -Xmx192m
   mysql:
     build:
-      context: ./mysql
+      context: ./docker/mysql
       args:
         EVENTUATE_COMMON_VERSION: ${EVENTUATE_COMMON_VERSION?}
         EVENTUATE_SAGA_VERSION: ${EVENTUATE_SAGA_VERSION?}
@@ -258,14 +258,14 @@ services:
         JAVA_OPTS: -Xmx128m
 
   dynamodblocal:
-    build: ./dynamodblocal
+    build: ./docker/dynamodblocal
     ports:
      - "8000:8000"
     environment:
       JAVA_OPTS: -Xmx128m
 
   dynamodblocal-init:
-    build: ./dynamodblocal-init
+    build: ./docker/dynamodblocal-init
     depends_on:
       - dynamodblocal
     restart: on-failure

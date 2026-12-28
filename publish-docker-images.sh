@@ -8,10 +8,10 @@ $PREFIX docker login -u ${DOCKER_USER_ID?} -p ${DOCKER_PASSWORD?}
 
 IMAGES="ftgo-consumer-service ftgo-order-service ftgo-kitchen-service ftgo-restaurant-service ftgo-accounting-service ftgo-order-history-service ftgo-api-gateway dynamodblocal-init mysql"
 
-cd dynamodblocal-init
+cd docker/dynamodblocal-init
 $PREFIX ./build-docker.sh
 $PREFIX docker tag test-dynamodblocal-init:latest ${DOCKER_COMPOSE_PREFIX?}dynamodblocal-init
-cd ..
+cd ../..
 
 function tagAndPush() {
   LOCAL=$1

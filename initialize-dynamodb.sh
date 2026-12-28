@@ -1,7 +1,7 @@
 #!/bin/bash -e
 
 echo preparing dynamodblocal table data
-cd dynamodblocal-init
+cd docker/dynamodblocal-init
 ./create-dynamodb-tables.sh
-cd ..
+cd ../..
 echo data is prepared
