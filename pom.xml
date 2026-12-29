@@ -18,12 +18,14 @@
     <maven.compiler.source>1.8</maven.compiler.source>
     <maven.compiler.target>1.8</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <spring-boot.version>2.2.5.RELEASE</spring-boot.version>
-    <spring-cloud-sleuth.version>2.2.2.RELEASE</spring-cloud-sleuth.version>
-    <spring-cloud-contract.version>2.2.0.RELEASE</spring-cloud-contract.version>
-    <eventuate-platform.version>2022.0.RELEASE</eventuate-platform.version>
-    <eventuate-common.version>0.15.0.RELEASE</eventuate-common.version>
-    <kafka-clients.version>2.3.0</kafka-clients.version>
+    <spring-boot.version>2.7.18</spring-boot.version>
+    <spring-cloud.version>2021.0.9</spring-cloud.version>
+    <spring-cloud-contract.version>3.1.9</spring-cloud-contract.version>
+    <eventuate-platform.version>2023.1.RELEASE</eventuate-platform.version>
+    <eventuate-common.version>0.18.0.RELEASE</eventuate-common.version>
+    <springdoc.version>1.8.0</springdoc.version>
+    <!-- the version springdoc 1.8.0 was built with -->
+    <swagger-core.version>2.2.20</swagger-core.version>
     <aws-sdk.version>1.11.415</aws-sdk.version>
 
     <!-- integration tests need MySQL, Kafka and DynamoDB: mvn verify -DskipITs=false -->
@@ -37,44 +39,47 @@
     <dependencies>
       <!-- BOMs: the first one wins -->
       <dependency>
-        <groupId>io.eventuate.platform</groupId>
-        <artifactId>eventuate-platform-dependencies</artifactId>
-        <version>${eventuate-platform.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.springframework.cloud</groupId>
-        <artifactId>spring-cloud-sleuth-dependencies</artifactId>
-        <version>${spring-cloud-sleuth.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
-        <groupId>org.springframework.cloud</groupId>
-        <artifactId>spring-cloud-contract-dependencies</artifactId>
-        <version>${spring-cloud-contract.version}</version>
-        <type>pom</type>
-        <scope>import</scope>
-      </dependency>
-      <dependency>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-dependencies</artifactId>
         <version>${spring-boot.version}</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>
+      <dependency>
+        <groupId>org.springframework.cloud</groupId>
+        <artifactId>spring-cloud-dependencies</artifactId>
+        <version>${spring-cloud.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>io.eventuate.platform</groupId>
+        <artifactId>eventuate-platform-dependencies</artifactId>
+        <version>${eventuate-platform.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
 
       <!-- Single libraries: these override the BOMs -->
+      <dependency>
+        <groupId>io.swagger.core.v3</groupId>
+        <artifactId>swagger-core</artifactId>
+        <version>${swagger-core.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.swagger.core.v3</groupId>
+        <artifactId>swagger-models</artifactId>
+        <version>${swagger-core.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>io.swagger.core.v3</groupId>
+        <artifactId>swagger-annotations</artifactId>
+        <version>${swagger-core.version}</version>
+      </dependency>
       <dependency>
         <groupId>io.eventuate.common</groupId>
         <artifactId>eventuate-common-json-mapper</artifactId>
         <version>${eventuate-common.version}</version>
-      </dependency>
-      <dependency>
-        <groupId>org.apache.kafka</groupId>
-        <artifactId>kafka-clients</artifactId>
-        <version>${kafka-clients.version}</version>
       </dependency>
       <dependency>
         <groupId>org.springframework.boot</groupId>
@@ -122,6 +127,41 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
+
+  <!-- Spring Cloud Contract declares these two repositories, but they are not needed
+       and one answers with a web page. Same id here = ours wins, so Central is used. -->
+  <repositories>
+    <repository>
+      <id>maven-restlet</id>
+      <url>https://repo.maven.apache.org/maven2</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+    <repository>
+      <id>spring-milestones</id>
+      <url>https://repo.maven.apache.org/maven2</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
+  <pluginRepositories>
+    <pluginRepository>
+      <id>maven-restlet</id>
+      <url>https://repo.maven.apache.org/maven2</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </pluginRepository>
+    <pluginRepository>
+      <id>spring-milestones</id>
+      <url>https://repo.maven.apache.org/maven2</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </pluginRepository>
+  </pluginRepositories>
 
   <build>
     <pluginManagement>
@@ -182,6 +222,9 @@
           <groupId>org.springframework.cloud</groupId>
           <artifactId>spring-cloud-contract-maven-plugin</artifactId>
           <version>${spring-cloud-contract.version}</version>
+          <configuration>
+            <testFramework>JUNIT</testFramework>
+          </configuration>
         </plugin>
         <plugin>
           <groupId>org.springframework.boot</groupId>

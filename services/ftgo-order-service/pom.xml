@@ -73,7 +73,7 @@
     </dependency>
     <dependency>
       <groupId>org.springframework.cloud</groupId>
-      <artifactId>spring-cloud-starter-zipkin</artifactId>
+      <artifactId>spring-cloud-sleuth-zipkin</artifactId>
     </dependency>
     <dependency>
       <groupId>io.eventuate.tram.core</groupId>
@@ -114,7 +114,6 @@
     <dependency>
       <groupId>io.micrometer</groupId>
       <artifactId>micrometer-registry-prometheus</artifactId>
-      <version>1.0.4</version>
     </dependency>
     <dependency>
       <groupId>javax.el</groupId>
@@ -139,42 +138,36 @@
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-codec-http2</artifactId>
-      <version>4.1.72.Final</version>
     </dependency>
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-codec</artifactId>
-      <version>4.1.72.Final</version>
     </dependency>
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-transport</artifactId>
-      <version>4.1.72.Final</version>
     </dependency>
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-common</artifactId>
-      <version>4.1.72.Final</version>
     </dependency>
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-buffer</artifactId>
-      <version>4.1.72.Final</version>
     </dependency>
     <dependency>
       <groupId>io.netty</groupId>
       <artifactId>netty-resolver</artifactId>
-      <version>4.1.72.Final</version>
     </dependency>
     <dependency>
       <groupId>io.microservices.tools.canvas</groupId>
       <artifactId>microservice-canvas-springmvc</artifactId>
-      <version>0.8.0.RELEASE</version>
+      <version>0.11.0.RELEASE</version>
     </dependency>
     <dependency>
       <groupId>io.microservices.tools.canvas</groupId>
       <artifactId>microservice-canvas-extractor-tram-sagas</artifactId>
-      <version>0.8.0.RELEASE</version>
+      <version>0.11.0.RELEASE</version>
     </dependency>
     <dependency>
       <groupId>org.apache.kafka</groupId>
@@ -250,19 +243,16 @@
     <dependency>
       <groupId>io.rest-assured</groupId>
       <artifactId>rest-assured</artifactId>
-      <version>3.0.6</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>io.rest-assured</groupId>
       <artifactId>spring-mock-mvc</artifactId>
-      <version>3.0.6</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>io.rest-assured</groupId>
       <artifactId>json-path</artifactId>
-      <version>3.0.6</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -296,6 +286,11 @@
       <groupId>info.cukes</groupId>
       <artifactId>cucumber-spring</artifactId>
       <version>1.2.5</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.vintage</groupId>
+      <artifactId>junit-vintage-engine</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>

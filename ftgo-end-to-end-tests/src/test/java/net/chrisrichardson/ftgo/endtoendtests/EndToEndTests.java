@@ -1,8 +1,8 @@
 package net.chrisrichardson.ftgo.endtoendtests;
 
-import com.jayway.restassured.RestAssured;
-import com.jayway.restassured.config.ObjectMapperConfig;
-import com.jayway.restassured.config.RestAssuredConfig;
+import io.restassured.RestAssured;
+import io.restassured.config.ObjectMapperConfig;
+import io.restassured.config.RestAssuredConfig;
 import io.eventuate.common.json.mapper.JSonMapper;
 import io.eventuate.util.test.async.UrlTesting;
 import net.chrisrichardson.ftgo.apis.model.consumerservice.CreateConsumerRequest;
@@ -28,7 +28,7 @@ import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Collections;
 
-import static com.jayway.restassured.RestAssured.given;
+import static io.restassured.RestAssured.given;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.junit.Assert.assertEquals;
